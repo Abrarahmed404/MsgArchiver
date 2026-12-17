@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - run: unzip -q MsgArchive.zip
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -13,7 +14,6 @@ jobs:
         with:
           gradle-version: '8.9'
           cache-provider: basic
-      - run: unzip -q MsgArchive.zip
       - run: gradle -p MsgArchive assembleDebug
       - uses: actions/upload-artifact@v7
         with:
